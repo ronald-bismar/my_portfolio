@@ -16,7 +16,6 @@ class TextName extends StatelessWidget {
     )));
   }
 
-
   firstText() {
     return const FittedBox(
       fit: BoxFit.contain,
@@ -40,7 +39,7 @@ class TextName extends StatelessWidget {
     return const FittedBox(
       fit: BoxFit.contain,
       child: Text(
-        "Mobile, Web developer",
+        "Mobile Developer",
         style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
       ),
     );

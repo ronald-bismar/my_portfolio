@@ -50,8 +50,8 @@ class _ScreenMainAndroidState extends State<ScreenMainAndroid> {
             return Container(
               padding: const EdgeInsets.all(8),
               decoration: const BoxDecoration(
-                color: Colors.white,
-              ),
+                  // color: Colors.white,
+                  ),
               child: Column(
                 children: [
                   Container(
