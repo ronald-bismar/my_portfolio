@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/aspects/osandroid.dart';
 import 'package:my_portfolio/constants.dart';
+import 'package:my_portfolio/themes/theme_provider.dart';
+import 'package:provider/provider.dart';
 
 class CellPhoneUI extends StatefulWidget {
   const CellPhoneUI({super.key});
@@ -16,19 +18,6 @@ class CellphoneUIState extends State<CellPhoneUI> {
   static const _iphoneColor = Color.fromARGB(255, 49, 60, 75);
   static const _samsungColor = Color.fromARGB(255, 41, 41, 41);
 
-  static final _outlineShadows = [
-    BoxShadow(
-      color: Colors.red.withOpacity(0.5),
-      offset: const Offset(5, 5),
-      blurRadius: 10,
-    ),
-    BoxShadow(
-      color: Colors.blue.withOpacity(0.5),
-      offset: const Offset(-5, -5),
-      blurRadius: 10,
-    ),
-  ];
-
   late Color _colorPhone;
   bool _isIphone = false;
 
@@ -40,10 +29,26 @@ class CellphoneUIState extends State<CellPhoneUI> {
   @override
   Widget build(BuildContext context) {
     _colorPhone = _isIphone ? _iphoneColor : _samsungColor;
-    return firstLayerDark();
+    return Transform.scale(scale: 1.1, child: firstLayerDark());
   }
 
   Widget firstLayerDark() {
+    bool isDark = context.watch<ThemeProvider>().isDark;
+    double blurRadius = isDark ? 30 : 10;
+    double alphaShadow = isDark ? 0.2 : 0.5;
+    double offset = isDark ? 5 : -5;
+    final outlineShadows = [
+      BoxShadow(
+        color: Colors.red.withValues(alpha: alphaShadow),
+        offset: const Offset(5, 5),
+        blurRadius: blurRadius,
+      ),
+      BoxShadow(
+        color: Colors.blue.withValues(alpha: alphaShadow),
+        offset: Offset(offset, offset),
+        blurRadius: blurRadius,
+      ),
+    ];
     return GestureDetector(
       onTap: () => setState(() => _isIphone = !_isIphone),
       child: Center(
@@ -55,7 +60,7 @@ class CellphoneUIState extends State<CellPhoneUI> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(_isIphone ? 44 : 28),
               color: _colorPhone,
-              boxShadow: _outlineShadows,
+              boxShadow: outlineShadows,
             ),
             child: secondLayerLight()),
       ),

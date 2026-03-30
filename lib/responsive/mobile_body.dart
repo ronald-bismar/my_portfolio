@@ -22,7 +22,7 @@ class _MobileScaffoldState extends State<MobileScaffold> {
     double heightScreen = MediaQuery.of(context).size.height -
         (MediaQuery.of(context).size.height * 0.22);
     return Scaffold(
-      backgroundColor: defaultBackgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: Header(
         itemsHeader: itemsHeader,
       ),

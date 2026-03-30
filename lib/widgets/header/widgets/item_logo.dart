@@ -10,7 +10,8 @@ class ItemLogo extends StatelessWidget {
   ) {
     return const Text(
       'Ronald Bismar',
-      style: TextStyle(color: Colors.amber, fontSize: 20),
+      style: TextStyle(
+          color: Colors.amber, fontSize: 20, fontWeight: FontWeight.w600),
     );
   }
 }

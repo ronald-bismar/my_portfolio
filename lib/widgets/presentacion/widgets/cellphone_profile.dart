@@ -8,6 +8,6 @@ class CellphoneProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Expanded(child: Center(child: CellPhoneUI()));
+    return const Center(child: CellPhoneUI());
   }
 }

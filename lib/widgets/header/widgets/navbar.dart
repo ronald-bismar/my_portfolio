@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/themes/app_colors.dart';
+import 'package:my_portfolio/widgets/header/widgets/button_rounded.dart';
 import 'package:my_portfolio/widgets/header/widgets/navitem.dart';
 
 class Navbar extends StatelessWidget {
@@ -9,14 +11,18 @@ class Navbar extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return const Row(
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        NavItem(textItemNavbar: "INFORMACION"),
-        NavItem(textItemNavbar: "MIS PROYECTOS"),
-        NavItem(textItemNavbar: "MY SKILLS"),
-        NavItem(textItemNavbar: "EXPERIENCE"),
-        NavItem(textItemNavbar: "MY RESUME")
+        const NavItem(textItemNavbar: "Home"),
+        const NavItem(textItemNavbar: "About me"),
+        const NavItem(textItemNavbar: "Projects"),
+        const NavItem(textItemNavbar: "Skills"),
+        ElevatedButtonRounded(
+            textButton: "Contact Me",
+            onPressed: () {},
+            backgroundColor: secondary,
+            textColor: white)
       ],
     );
   }
