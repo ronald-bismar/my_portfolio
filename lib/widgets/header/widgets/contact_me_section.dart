@@ -57,6 +57,7 @@ class _ContactMeSectionState extends State<ContactMeSection> {
             child: _Blob(color: bluelight.withOpacity(0.10), size: 260)),
 
         Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // ── Sección superior: texto + formulario ──
             LayoutBuilder(builder: (ctx, constraints) {
@@ -104,16 +105,6 @@ class _ContactMeSectionState extends State<ContactMeSection> {
             ),
 
             const SizedBox(height: 48),
-
-            // ── Footer: Contact label + email + redes ──
-            _ContactFooter(),
-
-            const SizedBox(height: 48),
-
-            // ── Nav footer ──
-            _NavFooter(),
-
-            const SizedBox(height: 32),
           ],
         ),
       ],
@@ -130,15 +121,15 @@ class _LeftText extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         RichText(
-          text: const TextSpan(
+          text: TextSpan(
             style: TextStyle(
               fontSize: 40,
               fontWeight: FontWeight.w800,
-              color: white,
+              color: Theme.of(context).colorScheme.onSurface,
               height: 1.2,
               letterSpacing: -0.5,
             ),
-            children: [
+            children: const [
               TextSpan(text: "Let's Talk\nAbout Your\nProject"),
             ],
           ),
@@ -148,7 +139,7 @@ class _LeftText extends StatelessWidget {
           'Cuéntame sobre tu idea y construyamos\nalgo increíble juntos.',
           style: TextStyle(
             fontSize: 14,
-            color: white.withOpacity(0.45),
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.45),
             height: 1.7,
           ),
         ),
@@ -169,7 +160,8 @@ class _LeftText extends StatelessWidget {
               'Disponible para proyectos',
               style: TextStyle(
                 fontSize: 13,
-                color: white.withOpacity(0.55),
+                color:
+                    Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
               ),
             ),
           ],
@@ -281,7 +273,9 @@ class _ContactFieldState extends State<_ContactField> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: _focused ? white.withOpacity(0.08) : white.withOpacity(0.04),
+          color: _focused
+              ? Theme.of(context).colorScheme.onSurface.withOpacity(0.08)
+              : Theme.of(context).colorScheme.onSurface.withOpacity(0.04),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color:
@@ -304,7 +298,7 @@ class _ContactFieldState extends State<_ContactField> {
                 size: 16,
                 color: _focused
                     ? secondary.withOpacity(0.8)
-                    : white.withOpacity(0.30),
+                    : Theme.of(context).colorScheme.onSurface.withOpacity(0.30),
               ),
             ),
             const SizedBox(width: 10),
@@ -320,7 +314,10 @@ class _ContactFieldState extends State<_ContactField> {
                 decoration: InputDecoration(
                   hintText: widget.hint,
                   hintStyle: TextStyle(
-                    color: white.withOpacity(0.28),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.28),
                     fontSize: 13.5,
                   ),
                   border: InputBorder.none,
@@ -401,181 +398,6 @@ class _SendButtonState extends State<_SendButton> {
   }
 }
 
-// ─── Footer de contacto ───
-class _ContactFooter extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Título "Contact" con colores
-        RichText(
-          text: const TextSpan(
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
-            ),
-            children: [
-              TextSpan(text: 'Con', style: TextStyle(color: secondary)),
-              TextSpan(text: 'ta', style: TextStyle(color: Color(0xFFF8D862))),
-              TextSpan(text: 'ct', style: TextStyle(color: white)),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        // Email
-        const _HoverableEmail(email: 'ronaldlimachimamani72@gmail.com'),
-        const SizedBox(height: 22),
-        // Iconos sociales
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _SocialIcon(icon: Icons.sports_basketball_outlined, onTap: () {}),
-            Container(
-              width: 1,
-              height: 24,
-              color: white.withOpacity(0.15),
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-            ),
-            _SocialIcon(icon: Icons.brush_outlined, onTap: () {}),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _HoverableEmail extends StatefulWidget {
-  final String email;
-  const _HoverableEmail({required this.email});
-
-  @override
-  State<_HoverableEmail> createState() => _HoverableEmailState();
-}
-
-class _HoverableEmailState extends State<_HoverableEmail> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedDefaultTextStyle(
-        duration: const Duration(milliseconds: 180),
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: _hovered ? secondary : white,
-          letterSpacing: 0.2,
-        ),
-        child: Text(widget.email),
-      ),
-    );
-  }
-}
-
-class _SocialIcon extends StatefulWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  const _SocialIcon({required this.icon, required this.onTap});
-
-  @override
-  State<_SocialIcon> createState() => _SocialIconState();
-}
-
-class _SocialIconState extends State<_SocialIcon> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: _hovered ? white.withOpacity(0.10) : white.withOpacity(0.05),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: white.withOpacity(_hovered ? 0.25 : 0.12),
-              width: 0.8,
-            ),
-          ),
-          child: Icon(
-            widget.icon,
-            size: 18,
-            color: _hovered ? white : white.withOpacity(0.55),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─── Nav footer ───
-class _NavFooter extends StatelessWidget {
-  final _links = const ['Home', 'Services', 'Projects', 'Contact'];
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: _links.asMap().entries.map((e) {
-        return Row(
-          children: [
-            if (e.key != 0)
-              Container(
-                width: 1,
-                height: 12,
-                color: white.withOpacity(0.15),
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-              ),
-            _NavLink(label: e.value),
-          ],
-        );
-      }).toList(),
-    );
-  }
-}
-
-class _NavLink extends StatefulWidget {
-  final String label;
-  const _NavLink({required this.label});
-
-  @override
-  State<_NavLink> createState() => _NavLinkState();
-}
-
-class _NavLinkState extends State<_NavLink> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedDefaultTextStyle(
-        duration: const Duration(milliseconds: 150),
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
-          color: _hovered ? white : white.withOpacity(0.40),
-          letterSpacing: 0.2,
-        ),
-        child: Text(widget.label),
-      ),
-    );
-  }
-}
-
 // ─── Blob helper ───
 class _Blob extends StatelessWidget {
   final Color color;
@@ -591,4 +413,3 @@ class _Blob extends StatelessWidget {
     );
   }
 }
-

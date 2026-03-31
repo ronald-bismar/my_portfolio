@@ -22,7 +22,7 @@ class NavItem extends StatelessWidget {
                 color: Theme.of(context)
                     .colorScheme
                     .onSurface
-                    .withValues(alpha: isDark ? 0.7 : 1),
+                    .withOpacity(isDark ? 0.7 : 1),
                 fontWeight: isDark ? FontWeight.w400 : FontWeight.w600),
           ),
         ));

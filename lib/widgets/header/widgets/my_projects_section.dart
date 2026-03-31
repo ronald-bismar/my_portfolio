@@ -195,12 +195,12 @@ class _SectionHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
+        Text(
           'Mis Proyectos',
           style: TextStyle(
             fontSize: 38,
             fontWeight: FontWeight.w800,
-            color: darkblue,
+            color: Theme.of(context).colorScheme.onSurface,
             letterSpacing: -0.8,
             height: 1.1,
           ),
@@ -211,7 +211,7 @@ class _SectionHeader extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 14,
-            color: darkblue.withOpacity(0.48),
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.48),
             height: 1.65,
           ),
         ),
@@ -284,7 +284,10 @@ class _FilterChipState extends State<_FilterChip> {
             border: Border.all(
               color: widget.isActive
                   ? bluelight
-                  : darkblue.withOpacity(_hovered ? 0.25 : 0.12),
+                  : Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withOpacity(_hovered ? 0.25 : 0.12),
               width: 0.8,
             ),
           ),
@@ -294,8 +297,11 @@ class _FilterChipState extends State<_FilterChip> {
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: widget.isActive
-                  ? darkblue
-                  : darkblue.withOpacity(_hovered ? 1.0 : 0.5),
+                  ? Theme.of(context).colorScheme.onSurface
+                  : Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withOpacity(_hovered ? 1.0 : 0.5),
               letterSpacing: 0.3,
             ),
           ),
@@ -346,7 +352,7 @@ class _ProjectGrid extends StatelessWidget {
 // ─── Tarjeta de proyecto ───
 class _ProjectCard extends StatefulWidget {
   final ProjectModel project;
-  const _ProjectCard({required this.project, super.key});
+  const _ProjectCard({required this.project});
 
   @override
   State<_ProjectCard> createState() => _ProjectCardState();
@@ -411,8 +417,8 @@ class _ProjectCardState extends State<_ProjectCard> {
                         // Título
                         Text(
                           p.title,
-                          style: const TextStyle(
-                            color: darkblue,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -423,7 +429,10 @@ class _ProjectCardState extends State<_ProjectCard> {
                         Text(
                           p.description,
                           style: TextStyle(
-                            color: darkblue.withOpacity(0.5),
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withOpacity(0.5),
                             fontSize: 13,
                             height: 1.6,
                           ),

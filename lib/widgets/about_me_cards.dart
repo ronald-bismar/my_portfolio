@@ -26,30 +26,30 @@ class _CardData {
 
 const _cards = [
   _CardData(
-    icon: Icons.phone_android_rounded,
+    icon: Icons.leaderboard_rounded,
     iconBg: bluelight,
     blobColor: bluelight,
-    title: 'Mobile Development',
+    title: 'Liderazgo',
     description:
-        'Desarrollo aplicaciones Flutter multiplataforma con UI/UX de alta calidad, rendimiento nativo y arquitecturas limpias.',
-    buttonLabel: 'Ver proyectos',
+        'Soy una persona que le gusta, sacar adelante al equipo, colaborar con propuestas y buscar soluciones.',
+    buttonLabel: 'Más info',
   ),
   _CardData(
-    icon: Icons.design_services_rounded,
+    icon: Icons.record_voice_over_rounded,
     iconBg: secondary,
     blobColor: secondary,
-    title: 'UI / UX Design',
+    title: 'Comunicación',
     description:
-        'Creo interfaces intuitivas y estéticamente atractivas, centradas en la experiencia del usuario y la accesibilidad.',
-    buttonLabel: 'Ver diseños',
+        'Me gusta decir y explicar las cosas con tal de que la otra persona se sienta entendida.',
+    buttonLabel: 'Más info',
   ),
   _CardData(
-    icon: Icons.code_rounded,
+    icon: Icons.auto_fix_high_rounded,
     iconBg: yellow,
     blobColor: yellow,
-    title: 'Clean Architecture',
+    title: 'Aprendizaje continuo',
     description:
-        'Aplico patrones como BLoC, MVVM y Clean Architecture para construir código mantenible, escalable y testeable.',
+        'Aprendo de forma autodidacta buscando las mejores opciones y herramientas para dar solución a un problema.',
     buttonLabel: 'Más info',
   ),
 ];
@@ -98,62 +98,75 @@ class _GlassContainer extends StatelessWidget {
     final borderGlassMain =
         isDark ? white.withOpacity(0.10) : bluelight.withOpacity(0.10);
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          children: [
-            // Fondo oscuro base
-            Container(color: const Color(0xFF1A1A2E)),
-
-            // Blob azul — esquina superior izquierda
-            Positioned(
-              top: -60,
-              left: -40,
-              child: _Blob(color: bluelight.withOpacity(0.25), size: 260),
-            ),
-
-            // Blob rojo/salmon — centro
-            Positioned(
-              top: 20,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: _Blob(color: secondary.withOpacity(0.20), size: 300),
-              ),
-            ),
-
-            // Blob amarillo — esquina inferior derecha
-            Positioned(
-              bottom: -60,
-              right: -40,
-              child: _Blob(color: yellow.withValues(alpha: 0.22), size: 260),
-            ),
-
-            // Blur sobre los blobs
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
-              child: Container(color: Colors.transparent),
-            ),
-
-            // Borde glass sutil
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: borderGlassMain,
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
-
-            // Contenido
-            Padding(
-              padding: const EdgeInsets.all(32),
-              child: child,
-            ),
-          ],
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: borderGlassMain,
+          width: 1,
         ),
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Stack(
+        children: [
+          // Fondo oscuro base
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: borderGlassMain,
+                width: 30,
+              ),
+            ),
+          ),
+
+          // Blob azul — esquina superior izquierda
+          Positioned(
+            top: -60,
+            left: -40,
+            child: _Blob(
+                color: bluelight.withOpacity(isDark ? 0.25 : 0.4), size: 260),
+          ),
+
+          // Blob rojo/salmon — centro
+          Positioned(
+            top: 20,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: _Blob(
+                  color: secondary.withOpacity(isDark ? 0.20 : 0.4), size: 300),
+            ),
+          ),
+
+          // Blob amarillo — esquina inferior derecha
+          Positioned(
+            bottom: -60,
+            right: -40,
+            child: _Blob(
+                color: yellow.withOpacity(isDark ? 0.22 : 0.4), size: 260),
+          ),
+
+          // Blur sobre los blobs
+
+          if (isDark) ...[
+            BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: borderGlassMain,
+                    width: 1,
+                  ),
+                ),
+              ),
+            )
+          ],
+
+          // Contenido
+          Padding(
+            padding: const EdgeInsets.all(32),
+            child: child,
+          ),
+        ],
       ),
     );
   }
@@ -177,11 +190,22 @@ class _GlassCardState extends State<_GlassCard> {
     final textColor = Theme.of(context).colorScheme.onSurface;
     final isDark = context.watch<ThemeProvider>().isDark;
     final cardShadowColor =
-        isDark ? white.withValues(alpha: 0.05) : bluelight.withOpacity(0.05);
+        isDark ? white.withOpacity(0.05) : bluelight.withOpacity(0.05);
+    final minimuOpacity = isDark ? 0.20 : 0.70;
+    final maximunOpacity = isDark ? 0.40 : 0.90;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
+        decoration: !isDark
+            ? BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: darkblue.withOpacity(0.3),
+                  width: 3,
+                ),
+              )
+            : null,
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeInOut,
         transform: Matrix4.translationValues(0, _hovered ? -4 : 0, 0),
@@ -195,26 +219,27 @@ class _GlassCardState extends State<_GlassCard> {
                 right: -20,
                 child: AnimatedOpacity(
                   duration: const Duration(milliseconds: 300),
-                  opacity: _hovered ? 0.35 : 0.18,
+                  opacity: _hovered ? maximunOpacity : minimuOpacity,
                   child: _Blob(color: d.blobColor, size: 140),
                 ),
               ),
 
               // Blur interno
-              BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: cardShadowColor.withValues(
-                        alpha: _hovered ? 0.07 : 0.04),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: cardShadowColor,
-                      width: 0.8,
+              if (isDark)
+                BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                          cardShadowColor.withOpacity(_hovered ? 0.07 : 0.04),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: cardShadowColor,
+                        width: 0.8,
+                      ),
                     ),
                   ),
                 ),
-              ),
 
               // Contenido de la tarjeta
               Padding(

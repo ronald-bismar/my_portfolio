@@ -122,10 +122,10 @@ class _LeftPanel extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         // Título
-        const Text(
+        Text(
           'My Skills',
           style: TextStyle(
-            color: darkblue,
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: 42,
             fontWeight: FontWeight.w800,
             letterSpacing: -1.0,
@@ -140,7 +140,7 @@ class _LeftPanel extends StatelessWidget {
           'Me especializo en Flutter creando aplicaciones intuitivas, '
           'funcionales y estéticamente atractivas para iOS y Android.',
           style: TextStyle(
-            color: darkblue.withOpacity(0.55),
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
             fontSize: 14,
             height: 1.7,
           ),
@@ -184,7 +184,7 @@ class _StatCounter extends StatelessWidget {
         Text(
           data.label,
           style: TextStyle(
-            color: darkblue.withOpacity(0.55),
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
             fontSize: 12,
             height: 1.4,
           ),
@@ -194,9 +194,6 @@ class _StatCounter extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-//  Panel derecho — tarjetas de habilidades
-// ─────────────────────────────────────────────
 class _RightPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -218,7 +215,7 @@ class _RightPanel extends StatelessWidget {
 // ─── Tarjeta horizontal con glass ───
 class _HorizontalSkillCard extends StatefulWidget {
   final _SkillCard data;
-  const _HorizontalSkillCard({required this.data, super.key});
+  const _HorizontalSkillCard({required this.data});
 
   @override
   State<_HorizontalSkillCard> createState() => _HorizontalSkillCardState();
@@ -286,7 +283,9 @@ class _HorizontalSkillCardState extends State<_HorizontalSkillCard> {
                         color: d.iconBg,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Icon(d.icon, color: white, size: 24),
+                      child: Icon(d.icon,
+                          color: Theme.of(context).colorScheme.onSurface,
+                          size: 24),
                     ),
                     const SizedBox(width: 18),
 
@@ -297,8 +296,8 @@ class _HorizontalSkillCardState extends State<_HorizontalSkillCard> {
                         children: [
                           Text(
                             d.title,
-                            style: const TextStyle(
-                              color: darkblue,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -307,7 +306,10 @@ class _HorizontalSkillCardState extends State<_HorizontalSkillCard> {
                           Text(
                             d.description,
                             style: TextStyle(
-                              color: darkblue.withOpacity(0.55),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.55),
                               fontSize: 13,
                               height: 1.5,
                             ),

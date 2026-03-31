@@ -4,14 +4,15 @@ import 'package:my_portfolio/widgets/about_me_cards.dart';
 import 'package:my_portfolio/widgets/header/header.dart';
 import 'package:my_portfolio/widgets/header/widgets/contact_me_section.dart';
 import 'package:my_portfolio/widgets/header/widgets/dark_mode_button.dart';
+import 'package:my_portfolio/widgets/header/widgets/footer.dart';
 import 'package:my_portfolio/widgets/header/widgets/item_logo.dart';
 import 'package:my_portfolio/widgets/header/widgets/navbar.dart';
 import 'package:my_portfolio/widgets/header/widgets/skills_cards.dart';
 import 'package:my_portfolio/widgets/presentacion/presentation.dart';
 import 'package:my_portfolio/widgets/presentacion/widgets/cellphone_profile.dart';
 import 'package:my_portfolio/widgets/presentacion/widgets/text_name.dart';
+import 'package:my_portfolio/widgets/presentacion/widgets/text_normal.dart';
 import 'package:my_portfolio/widgets/presentacion/widgets/title_large_text.dart';
-import 'package:my_portfolio/widgets/presentacion/widgets/title_medium_text.dart';
 import 'package:provider/provider.dart';
 
 import '../widgets/header/widgets/my_projects_section.dart';
@@ -70,7 +71,10 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
               Presentation(
                   context: context, itemRowOrColumn: myProjectsSection()),
               Presentation(
-                  context: context, itemRowOrColumn: contactMeSection())
+                  heightScreen: heightScreenAboutMe,
+                  context: context,
+                  itemRowOrColumn: contactMeSection()),
+              Presentation(context: context, itemRowOrColumn: footerSection())
             ],
           ),
         ),
@@ -97,9 +101,12 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
         titleText("About Me",
             textColor: Theme.of(context).colorScheme.onSurface),
         const SizedBox(height: 16),
-        titleMedium(
-            'Soy un desarrollador mobile apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
-            textColor: Theme.of(context).colorScheme.onSurface),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30.0),
+          child: titleNormal(
+              'Soy un desarrollador móvil apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
+              textColor: Theme.of(context).colorScheme.onSurface),
+        ),
       ],
     );
   }
@@ -123,5 +130,22 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
       padding: EdgeInsets.symmetric(horizontal: 40),
       child: ContactMeSection(),
     );
+  }
+
+  footerSection() {
+    return const Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // ── Footer: Contact label + email + redes ──
+          ContactFooter(),
+
+          SizedBox(height: 48),
+
+          // ── Nav footer ──
+          NavFooter(),
+
+          SizedBox(height: 32),
+        ]);
   }
 }

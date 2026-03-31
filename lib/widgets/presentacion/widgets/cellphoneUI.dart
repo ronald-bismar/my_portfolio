@@ -29,7 +29,7 @@ class CellphoneUIState extends State<CellPhoneUI> {
   @override
   Widget build(BuildContext context) {
     _colorPhone = _isIphone ? _iphoneColor : _samsungColor;
-    return Transform.scale(scale: 1.1, child: firstLayerDark());
+    return Transform.scale(scale: 1, child: firstLayerDark());
   }
 
   Widget firstLayerDark() {
@@ -39,12 +39,12 @@ class CellphoneUIState extends State<CellPhoneUI> {
     double offset = isDark ? 5 : -5;
     final outlineShadows = [
       BoxShadow(
-        color: Colors.red.withValues(alpha: alphaShadow),
+        color: Colors.red.withOpacity(alphaShadow),
         offset: const Offset(5, 5),
         blurRadius: blurRadius,
       ),
       BoxShadow(
-        color: Colors.blue.withValues(alpha: alphaShadow),
+        color: Colors.blue.withOpacity(alphaShadow),
         offset: Offset(offset, offset),
         blurRadius: blurRadius,
       ),
