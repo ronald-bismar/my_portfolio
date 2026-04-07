@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/data/options_menu_datasource.dart';
 
 class ScreenMainAndroid extends StatefulWidget {
   const ScreenMainAndroid({super.key});
@@ -45,7 +46,7 @@ class _ScreenMainAndroidState extends State<ScreenMainAndroid> {
             mainAxisSpacing: 30.0, // Espacio vertical entre las grillas
             mainAxisExtent: 80, // Altura de cada celda
           ),
-          itemCount: 10, // Número de elementos en la grilla
+          itemCount: optionsMenu.length, // Número de elementos en la grilla
           itemBuilder: (context, index) {
             return Container(
               padding: const EdgeInsets.all(8),
@@ -54,18 +55,28 @@ class _ScreenMainAndroidState extends State<ScreenMainAndroid> {
                   ),
               child: Column(
                 children: [
-                  Container(
-                    height: 40, // Ajusta la altura según sea necesario
-                    width: 40,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: Colors.blueAccent,
-                    ),
-                  ),
+                  optionsMenu[index].icon != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Image.asset(
+                            optionsMenu[index].icon!,
+                            height: 40,
+                            width: 40,
+                          ),
+                        )
+                      : Container(
+                          height: 40, // Ajusta la altura según sea necesario
+                          width: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: Colors.blueAccent,
+                          ),
+                        ),
                   const SizedBox(height: 5),
                   Center(
                     child: Text(
-                      'Item $index',
+                      optionsMenu[index].title ?? 'Item $index',
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: Colors.black, fontSize: 10),
                     ),
                   ),

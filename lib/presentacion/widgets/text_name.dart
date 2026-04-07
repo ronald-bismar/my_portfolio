@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/themes/app_colors.dart';
 import 'package:my_portfolio/widgets/header/widgets/button_rounded.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class TextName extends StatelessWidget {
+  final Function(String) onPressed;
+
   const TextName({
     super.key,
+    required this.onPressed,
   });
 
   @override
@@ -76,7 +80,7 @@ class TextName extends StatelessWidget {
         children: [
           ElevatedButtonRounded(
               textButton: "Contact Me",
-              onPressed: () {},
+              onPressed: () => onPressed("Contact Me"),
               backgroundColor: secondary,
               textColor: white),
           const SizedBox(
@@ -84,7 +88,20 @@ class TextName extends StatelessWidget {
           ),
           ElevatedButtonRounded(
               textButton: "Descargar CV",
-              onPressed: () {},
+              onPressed: () async {
+                try {
+                  final Uri url = Uri.parse(
+                      'https://drive.google.com/uc?export=download&id=1jmPbB2vUh--izf4mxXq9HBqMj6UbqLYK');
+
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(url, mode: LaunchMode.externalApplication);
+                  } else {
+                    debugPrint('No se pudo abrir el enlace');
+                  }
+                } catch (e) {
+                  debugPrint('Error al abrir el enlace: $e');
+                }
+              },
               backgroundColor: white,
               textColor: darkblue)
         ],

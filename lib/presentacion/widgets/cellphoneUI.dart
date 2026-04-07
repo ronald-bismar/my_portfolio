@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/aspects/osandroid.dart';
+import 'package:my_portfolio/presentacion/content_cellphones/osandroid.dart';
 import 'package:my_portfolio/constants.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
 import 'package:provider/provider.dart';

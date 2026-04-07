@@ -1,21 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/presentacion/presentation.dart';
+import 'package:my_portfolio/presentacion/widgets/cellphone_profile.dart';
+import 'package:my_portfolio/presentacion/widgets/sections.dart';
+import 'package:my_portfolio/presentacion/widgets/text_name.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
-import 'package:my_portfolio/widgets/about_me_cards.dart';
 import 'package:my_portfolio/widgets/header/header.dart';
-import 'package:my_portfolio/widgets/header/widgets/contact_me_section.dart';
 import 'package:my_portfolio/widgets/header/widgets/dark_mode_button.dart';
-import 'package:my_portfolio/widgets/header/widgets/footer.dart';
 import 'package:my_portfolio/widgets/header/widgets/item_logo.dart';
 import 'package:my_portfolio/widgets/header/widgets/navbar.dart';
-import 'package:my_portfolio/widgets/header/widgets/skills_cards.dart';
-import 'package:my_portfolio/widgets/presentacion/presentation.dart';
-import 'package:my_portfolio/widgets/presentacion/widgets/cellphone_profile.dart';
-import 'package:my_portfolio/widgets/presentacion/widgets/text_name.dart';
-import 'package:my_portfolio/widgets/presentacion/widgets/text_normal.dart';
-import 'package:my_portfolio/widgets/presentacion/widgets/title_large_text.dart';
 import 'package:provider/provider.dart';
-
-import '../widgets/header/widgets/my_projects_section.dart';
 
 class DesktopScaffold extends StatefulWidget {
   const DesktopScaffold({Key? key}) : super(key: key);
@@ -25,11 +18,47 @@ class DesktopScaffold extends StatefulWidget {
 }
 
 class _DesktopScaffoldState extends State<DesktopScaffold> {
+  final GlobalKey _homeKey = GlobalKey();
+  final GlobalKey _aboutMeKey = GlobalKey();
+  final GlobalKey _skillsKey = GlobalKey();
+  final GlobalKey _projectsKey = GlobalKey();
+  final GlobalKey _contactKey = GlobalKey();
+
+  void _scrollToSection(String route) {
+    GlobalKey? targetKey;
+
+    switch (route) {
+      case "Home":
+        targetKey = _homeKey;
+        break;
+      case "About me":
+        targetKey = _aboutMeKey;
+        break;
+      case "Skills":
+        targetKey = _skillsKey;
+        break;
+      case "Projects":
+        targetKey = _projectsKey;
+        break;
+      case "Contact Me":
+        targetKey = _contactKey;
+        break;
+    }
+
+    if (targetKey?.currentContext != null) {
+      Scrollable.ensureVisible(
+        targetKey!.currentContext!,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     List<Widget> itemsHeader = [
       const ItemLogo(),
-      const Navbar(),
+      Navbar(onPressed: (route) => _scrollToSection(route)),
       ThemeIconButton(
         onToggle: (_) {
           context.read<ThemeProvider>().toggle();
@@ -54,23 +83,32 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Presentation(
+                  key: _homeKey,
                   heightScreen: heightScreen,
                   context: context,
-                  itemRowOrColumn: const Row(
+                  itemRowOrColumn: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [TextName(), CellphoneProfile()])),
+                      children: [
+                        TextName(onPressed: (route) => _scrollToSection(route)),
+                        const CellphoneProfile()
+                      ])),
               Presentation(
+                  key: _aboutMeKey,
                   heightScreen: heightScreenAboutMe,
                   context: context,
-                  itemRowOrColumn: sectionAboutMe()),
+                  itemRowOrColumn: sectionAboutMe(context)),
               Presentation(
+                  key: _skillsKey,
                   heightScreen: heightScreenAboutMe,
                   context: context,
                   itemRowOrColumn: sectionMySkills()),
               Presentation(
-                  context: context, itemRowOrColumn: myProjectsSection()),
+                  key: _projectsKey,
+                  context: context,
+                  itemRowOrColumn: myProjectsSection()),
               Presentation(
+                  key: _contactKey,
                   heightScreen: heightScreenAboutMe,
                   context: context,
                   itemRowOrColumn: contactMeSection()),
@@ -80,72 +118,5 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
         ),
       ),
     );
-  }
-
-  sectionAboutMe() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [titleAboutMe(), const AboutMeCards()],
-      ),
-    );
-  }
-
-  titleAboutMe() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        titleText("About Me",
-            textColor: Theme.of(context).colorScheme.onSurface),
-        const SizedBox(height: 16),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30.0),
-          child: titleNormal(
-              'Soy un desarrollador móvil apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
-              textColor: Theme.of(context).colorScheme.onSurface),
-        ),
-      ],
-    );
-  }
-
-  sectionMySkills() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40),
-      child: MySkillsSection(),
-    );
-  }
-
-  myProjectsSection() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40),
-      child: MyProjectsSection(),
-    );
-  }
-
-  contactMeSection() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40),
-      child: ContactMeSection(),
-    );
-  }
-
-  footerSection() {
-    return const Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // ── Footer: Contact label + email + redes ──
-          ContactFooter(),
-
-          SizedBox(height: 48),
-
-          // ── Nav footer ──
-          NavFooter(),
-
-          SizedBox(height: 32),
-        ]);
   }
 }

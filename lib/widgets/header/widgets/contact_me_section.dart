@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/themes/app_colors.dart';
+import 'package:my_portfolio/themes/theme_provider.dart';
+import 'package:provider/provider.dart';
 
 // ─────────────────────────────────────────────
 //  ContactMe Section
@@ -191,6 +193,7 @@ class _GlassForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDart = Theme.of(context).brightness == Brightness.dark;
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: BackdropFilter(
@@ -201,8 +204,9 @@ class _GlassForm extends StatelessWidget {
             color: white.withOpacity(0.05),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: white.withOpacity(0.10),
-              width: 0.8,
+              color:
+                  isDart ? white.withOpacity(0.10) : bluelight.withOpacity(0.6),
+              width: isDart ? 0.8 : 2.2,
             ),
           ),
           child: Column(
@@ -268,18 +272,31 @@ class _ContactFieldState extends State<_ContactField> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.watch<ThemeProvider>().isDark;
+    final focusedOpacity = isDark ? 0.6 : 0.8;
+    final focusedOpacityBoxDecoration = isDark ? 0.08 : 0.25;
+    final unfocusedOpacityBoxDecoration = isDark ? 0.04 : 0.20;
+    final hintOpacity = isDark ? 0.28 : 0.65;
+
     return Focus(
       onFocusChange: (f) => setState(() => _focused = f),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
           color: _focused
-              ? Theme.of(context).colorScheme.onSurface.withOpacity(0.08)
-              : Theme.of(context).colorScheme.onSurface.withOpacity(0.04),
+              ? Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withOpacity(focusedOpacityBoxDecoration)
+              : Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withOpacity(unfocusedOpacityBoxDecoration),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color:
-                _focused ? secondary.withOpacity(0.6) : white.withOpacity(0.10),
+            color: _focused
+                ? secondary.withOpacity(focusedOpacity)
+                : white.withOpacity(0.10),
             width: 0.8,
           ),
         ),
@@ -307,8 +324,8 @@ class _ContactFieldState extends State<_ContactField> {
                 controller: widget.controller,
                 maxLines: widget.maxLines,
                 keyboardType: widget.keyboardType,
-                style: const TextStyle(
-                  color: white,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 13.5,
                 ),
                 decoration: InputDecoration(
@@ -317,7 +334,7 @@ class _ContactFieldState extends State<_ContactField> {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withOpacity(0.28),
+                        .withOpacity(hintOpacity),
                     fontSize: 13.5,
                   ),
                   border: InputBorder.none,
