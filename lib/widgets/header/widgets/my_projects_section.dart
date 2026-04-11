@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/themes/app_colors.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 // ─────────────────────────────────────────────
 //  MyProjects Section
@@ -38,8 +39,9 @@ class ProjectModel {
   final Color accentColor;
   final ProjectCategory category;
   final ProjectMockupType mockupType;
-  final String codeUrl;
-  final String liveUrl;
+  final String? codeUrl;
+  final String? liveUrl;
+  final String? asset;
 
   const ProjectModel({
     required this.title,
@@ -48,8 +50,9 @@ class ProjectModel {
     required this.accentColor,
     required this.category,
     required this.mockupType,
-    this.codeUrl = '#',
-    this.liveUrl = '#',
+    this.codeUrl,
+    this.liveUrl,
+    this.asset,
   });
 }
 
@@ -60,59 +63,175 @@ enum ProjectMockupType { phone, web, design }
 // ─────────────────────────────────────────────
 final List<ProjectModel> _projects = [
   const ProjectModel(
-    title: 'Finance Tracker App',
-    description:
-        'App de gestión de finanzas personales con gráficas en tiempo real, categorías y presupuestos.',
-    tags: ['Flutter', 'BLoC', 'Firebase'],
-    accentColor: bluelight,
-    category: ProjectCategory.mobile,
-    mockupType: ProjectMockupType.phone,
-  ),
+      asset: 'assets/images_projects/mi_kasa.png',
+      title: 'Mi Kasa',
+      description:
+          'App que apartir de la imagen de un cuarto genera decoraciones alucinantes con IA, lo cual permite a los usuarios poder probar distintos estilos para su decoración.',
+      tags: ['Flutter', 'Riverpod', 'Firebase AI'],
+      accentColor: bluelight,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/mi-kasa'),
   const ProjectModel(
-    title: 'Portfolio Web',
-    description:
-        'Este mismo portafolio — construido con Flutter Web, responsive y con animaciones fluidas.',
-    tags: ['Flutter Web', 'REST API'],
-    accentColor: secondary,
-    category: ProjectCategory.web,
-    mockupType: ProjectMockupType.web,
-  ),
+      asset: 'assets/images_projects/energia4.0.png',
+      title: 'Energia 4.0',
+      description:
+          'Landing page para empresa de energía renovable, con animaciones, sección de servicios y formulario de contacto.',
+      tags: ['HTML', 'CSS', 'Javascript'],
+      accentColor: secondary,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      codeUrl: 'https://github.com/ronald-bismar/energia4.0',
+      liveUrl: 'https://ronald-bismar.github.io/energia4.0/'),
   const ProjectModel(
-    title: 'Task Manager',
-    description:
-        'Gestor de tareas con recordatorios, etiquetas por prioridad y sincronización offline-first.',
-    tags: ['Flutter', 'SQLite', 'Riverpod'],
-    accentColor: yellow,
-    category: ProjectCategory.mobile,
-    mockupType: ProjectMockupType.phone,
-  ),
+      asset: 'assets/images_projects/distribuidora_avila.png',
+      title: 'Distribuidora Ávila',
+      description:
+          'Pagina demo para la empresa distribuidora Ávila, con catálogo de productos eléctricos y sección de contacto',
+      tags: ['HTML', 'CSS', 'Javascript'],
+      accentColor: yellow,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      liveUrl: 'https://ronald-bismar.github.io/distribuidora_avila',
+      codeUrl: 'https://github.com/ronald-bismar/distribuidora_avila'),
   const ProjectModel(
-    title: 'Design System Kit',
-    description:
-        'Sistema de diseño con componentes reutilizables, tokens y guía de estilos para apps Flutter.',
-    tags: ['Figma', 'Design System'],
-    accentColor: green,
-    category: ProjectCategory.ui,
-    mockupType: ProjectMockupType.design,
-  ),
+      asset: 'assets/images_projects/choquelec.png',
+      title: 'Gestión de Proyectos Eléctricos Empresa Choquelec S.R.L.',
+      description:
+          'Aplicación móvil para gestionar proyectos eléctricos, con seguimiento de conclusión y avance de estructuras electricas, generacion de reportes y envio a Google Drive, nuevas funcionalidades marcaje de puntos GPS desde la aplicacion, sin la necesidad de un GPS Garmin, lo que ahorra costos operativos',
+      tags: ['Flutter', 'Design System', 'Google Drive API', 'Geolocalización'],
+      accentColor: green,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/choquelec_nuevo'),
   const ProjectModel(
-    title: 'Social Connect',
-    description:
-        'App social con perfiles, feed de publicaciones, notificaciones push y chat en tiempo real.',
-    tags: ['Flutter', 'GetX', 'REST'],
-    accentColor: purple,
-    category: ProjectCategory.mobile,
-    mockupType: ProjectMockupType.phone,
-  ),
+      asset: 'assets/images_projects/nextmacrosystem.png',
+      title: 'Next Macro System',
+      description:
+          'Pagina de Presentacion de empresa de desarrollo de software, con secciones de servicios, portafolio y contacto.',
+      tags: ['HTML', 'CSS', 'Javascript', 'Bootstrap'],
+      accentColor: purple,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      liveUrl: 'https://nextmacrosystem.net',
+      codeUrl: 'https://github.com/ronald-bismar/Next-Macro-System'),
   const ProjectModel(
-    title: 'Dashboard Analytics',
-    description:
-        'Panel de analíticas con gráficas interactivas, exportación de datos y roles de usuario.',
-    tags: ['Flutter Web', 'Supabase'],
-    accentColor: secondary,
-    category: ProjectCategory.web,
-    mockupType: ProjectMockupType.web,
-  ),
+      title: 'Blog Next Macro System',
+      description:
+          'API Rest para consultar datos del blog de Next Macro System, con endpoints para posts, categorías y autores, donde los usuarios pueden ver noticias y sobre tecnologias nuevas entre otros',
+      tags: ['Nest.js', 'TypeScript', 'TypeORM', 'PostgreSQL', 'Vercel'],
+      accentColor: bluelight,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      liveUrl: 'https://blog-nmsystem.vercel.app/blogs',
+      codeUrl: 'https://github.com/ronald-bismar/blog-nmsystem'),
+  const ProjectModel(
+      asset: 'assets/images_projects/compassion.png',
+      title: 'Pedidos Fundación Compassion',
+      description:
+          'Aplicacion móvil para gestionar pedidos de productos de la Fundación Compassion, con funcionalidades para crear, editar y eliminar pedidos, así como para visualizar el historial de pedidos realizados, y las entregas hechas, esto con el fin de facilitar la gestión de pedidos y mejorar la eficiencia en la entrega de productos a los beneficiarios de la fundación.',
+      tags: [
+        'Flutter',
+        'Firebase',
+        'OfflineFirst Pattern',
+        'Riverpod',
+        'Firestore',
+        'SharedPreferences'
+      ],
+      accentColor: secondary,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/pedidos_fundacion'),
+  const ProjectModel(
+      asset: 'assets/images_projects/mediai.png',
+      title: 'Medi AI',
+      description:
+          'Aplicación móvil que utiliza inteligencia artificial para ayudar a los usuarios a identificar síntomas y posibles condiciones médicas, proporcionando información útil y recomendaciones de acción.',
+      tags: [
+        'Android Studio',
+        'Google AI Api',
+        'Clean Architecture',
+        'JetPack Compose'
+      ],
+      accentColor: yellow,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/mediai'),
+  const ProjectModel(
+      title: 'Backend Choquelec S.R.L.',
+      description:
+          'API Rest para gestionar datos de proyectos eléctricos, con endpoints para estructuras, avances y reportes',
+      tags: ['PHP', 'JWT Authentication', 'Vendor', 'Composer', 'MVC'],
+      accentColor: green,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      codeUrl: 'https://github.com/ronald-bismar/backend_choquelec_mvc-V2'),
+  const ProjectModel(
+      title: 'Radio Fundación Filadelfia',
+      description:
+          'Aplicación móvil para escuchar la radio en vivo de la Fundación Filadelfia, uno de mis primeros proyectos en Flutter',
+      tags: ['Flutter', 'Provider', 'AudioServicePackage', 'UI', 'UX'],
+      accentColor: bluelight,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/radio_final'),
+  const ProjectModel(
+      title: 'Nativo',
+      description:
+          'Aplicación móvil para aprender del Aymara y Quechua, idiomas nativos que se hablan en paises de Bolivia, Chile, Argentina, Perú y Ecuador, usando una forma interactiva, con lecciones, ejercicios y seguimiento de progreso',
+      tags: ['Android Studio', 'XML', 'Firebase'],
+      accentColor: secondary,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/Nativo'),
+  const ProjectModel(
+      asset: 'assets/images_projects/bismark_bikes.png',
+      title: 'Bismark Bikes',
+      description:
+          'Lading Page para empresa de alquiler de bicicletas, con secciones de catálogo, precios y contacto.',
+      tags: ['HTML', 'CSS', 'Javascript', 'PHP'],
+      accentColor: yellow,
+      category: ProjectCategory.web,
+      mockupType: ProjectMockupType.web,
+      codeUrl: 'https://github.com/ronald-bismar/mi-pagina-de-bicicletas',
+      liveUrl: 'mi-pagina-de-bicicletas.vercel.app'),
+  const ProjectModel(
+      asset: 'assets/images_projects/reciclapp.png',
+      title: 'Reciclapp',
+      description:
+          'Aplicación móvil que permite contacta a compradores y vendedores de reciclaje, facilitando la compra y venta de materiales reciclables, con funcionalidades para crear perfiles de usuario, publicar anuncios de venta o compra, y chatear entre usuarios interesados.',
+      tags: [
+        'Android Studio',
+        'JetPackCompose',
+        'Clean Architecture',
+        'Firebase'
+      ],
+      accentColor: green,
+      category: ProjectCategory.mobile,
+      mockupType: ProjectMockupType.phone,
+      codeUrl: 'https://github.com/ronald-bismar/reciclapp'),
+  const ProjectModel(
+      asset: 'assets/images_projects/bismark_bikes_design.png',
+      title: 'Bismark Bikes Design',
+      description:
+          'Diseño en Figma para la aplicación móvil de Bismark Bikes, con interfaz intuitiva y atractiva para facilitar el alquiler de bicicletas.',
+      tags: ['Figma', 'UI', 'UX', 'Logo Design'],
+      accentColor: bluelight,
+      category: ProjectCategory.ui,
+      mockupType: ProjectMockupType.design,
+      liveUrl:
+          'https://www.figma.com/design/cx9n9fDKJkdMjkNxiM9IJs/Untitled?t=WATpwsiWYwXSkFBB-0'),
+  const ProjectModel(
+      asset: 'assets/images_projects/compassion_design.png',
+      title: 'Fundación Compassion Design',
+      description:
+          'Diseño en Figma para la aplicación móvil de la Fundación Compassion, con enfoque en la usabilidad y accesibilidad para facilitar la gestión de pedidos y entregas.',
+      tags: ['Figma', 'UI', 'UX', 'Logo Design'],
+      accentColor: secondary,
+      category: ProjectCategory.ui,
+      mockupType: ProjectMockupType.design,
+      liveUrl:
+          'https://www.figma.com/design/feVU2OX22Eg7FpM6lVif0E/Untitled?node-id=0-1&p=f&t=Ywy9dINUfTwEmQBD-0'),
 ];
 
 // ─────────────────────────────────────────────
@@ -185,6 +304,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        const SizedBox(height: 20),
         const Text(
           'PORTAFOLIO',
           style: TextStyle(
@@ -442,17 +562,25 @@ class _ProjectCardState extends State<_ProjectCard> {
                         // Botones
                         Row(
                           children: [
-                            _OutlineButton(
-                              label: 'Código',
-                              icon: Icons.code_rounded,
-                              onTap: () {},
-                            ),
+                            p.codeUrl != null
+                                ? _OutlineButton(
+                                    label: 'Código',
+                                    icon: Icons.code_rounded,
+                                    onTap: () {
+                                      _launchUrl(p.codeUrl!);
+                                    },
+                                  )
+                                : const SizedBox(),
                             const SizedBox(width: 10),
-                            _FilledButton(
-                              label: 'Ver proyecto',
-                              color: p.accentColor,
-                              onTap: () {},
-                            ),
+                            p.liveUrl != null
+                                ? _FilledButton(
+                                    label: 'Ver proyecto',
+                                    color: p.accentColor,
+                                    onTap: () {
+                                      _launchUrl(p.liveUrl!);
+                                    },
+                                  )
+                                : const SizedBox(),
                           ],
                         ),
                       ],
@@ -466,6 +594,13 @@ class _ProjectCardState extends State<_ProjectCard> {
       ),
     );
   }
+
+  Future<void> _launchUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 }
 
 // ─── Área visual del mockup ───
@@ -477,29 +612,70 @@ class _MockupArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 180,
-      decoration: BoxDecoration(
-        color: project.accentColor.withOpacity(0.1),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Blob de fondo dentro del mockup
-          AnimatedOpacity(
-            duration: const Duration(milliseconds: 300),
-            opacity: hovered ? 0.35 : 0.18,
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                color: project.accentColor,
-                shape: BoxShape.circle,
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+      child: Container(
+        height: 180,
+        decoration: BoxDecoration(
+          color: project.accentColor.withOpacity(0.1),
+        ),
+        child: Stack(
+          children: [
+            // Imagen que llena todo el área
+            if (project.asset != null)
+              Positioned.fill(
+                child: AnimatedScale(
+                  scale: hovered ? 1.06 : 1.0,
+                  duration: const Duration(milliseconds: 300),
+                  child: Image.asset(
+                    project.asset!,
+                    fit: BoxFit.cover, // 👈 cover para llenar todo
+                  ),
+                ),
               ),
-            ),
-          ),
-          _buildMockup(),
-        ],
+
+            // Blob encima de la imagen (solo cuando no hay imagen)
+            if (project.asset == null)
+              Center(
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 300),
+                  opacity: hovered ? 0.35 : 0.18,
+                  child: Container(
+                    width: 200,
+                    height: 200,
+                    decoration: BoxDecoration(
+                      color: project.accentColor,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
+
+            // Mockup cuando no hay imagen
+            if (project.asset == null) Center(child: _buildMockup()),
+
+            // Gradiente sutil abajo para transición suave al cuerpo
+            if (project.asset != null)
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        project.accentColor.withOpacity(0.15),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

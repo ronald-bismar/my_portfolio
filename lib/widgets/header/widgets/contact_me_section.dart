@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/data/helpers/send_email_js.dart';
 import 'package:my_portfolio/themes/app_colors.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +27,7 @@ class _ContactMeSectionState extends State<ContactMeSection> {
   final _subjectCtrl = TextEditingController();
   final _messageCtrl = TextEditingController();
   bool _sent = false;
+  bool _sending = false; // 👈
 
   @override
   void dispose() {
@@ -33,15 +35,38 @@ class _ContactMeSectionState extends State<ContactMeSection> {
     _emailCtrl.dispose();
     _subjectCtrl.dispose();
     _messageCtrl.dispose();
+
     super.dispose();
   }
 
-  void _handleSend() {
+  void _handleSend() async {
     if (_nameCtrl.text.isEmpty || _emailCtrl.text.isEmpty) return;
-    setState(() => _sent = true);
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _sent = false);
+
+    setState(() => _sending = true);
+
+    final success = await sendEmailWithEmailJS(
+      name: _nameCtrl.text,
+      email: _emailCtrl.text,
+      subject: _subjectCtrl.text,
+      message: _messageCtrl.text,
+    );
+
+    if (!mounted) return;
+    setState(() {
+      _sending = false;
+      _sent = success;
     });
+
+    if (success) {
+      _nameCtrl.clear();
+      _emailCtrl.clear();
+      _subjectCtrl.clear();
+      _messageCtrl.clear();
+
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) setState(() => _sent = false);
+      });
+    }
   }
 
   @override
@@ -78,6 +103,7 @@ class _ContactMeSectionState extends State<ContactMeSection> {
                               subjectCtrl: _subjectCtrl,
                               messageCtrl: _messageCtrl,
                               sent: _sent,
+                              sending: _sending,
                               onSend: _handleSend,
                             )),
                       ],
@@ -92,6 +118,7 @@ class _ContactMeSectionState extends State<ContactMeSection> {
                           subjectCtrl: _subjectCtrl,
                           messageCtrl: _messageCtrl,
                           sent: _sent,
+                          sending: _sending, // 👈
                           onSend: _handleSend,
                         ),
                       ],
@@ -180,6 +207,7 @@ class _GlassForm extends StatelessWidget {
   final TextEditingController subjectCtrl;
   final TextEditingController messageCtrl;
   final bool sent;
+  final bool sending; // 👈
   final VoidCallback onSend;
 
   const _GlassForm({
@@ -188,6 +216,7 @@ class _GlassForm extends StatelessWidget {
     required this.subjectCtrl,
     required this.messageCtrl,
     required this.sent,
+    required this.sending, // 👈
     required this.onSend,
   });
 
@@ -238,7 +267,7 @@ class _GlassForm extends StatelessWidget {
                 maxLines: 5,
               ),
               const SizedBox(height: 22),
-              _SendButton(sent: sent, onTap: onSend),
+              _SendButton(sent: sent, sending: sending, onTap: onSend),
             ],
           ),
         ),
@@ -353,8 +382,10 @@ class _ContactFieldState extends State<_ContactField> {
 // ─── Botón Send ───
 class _SendButton extends StatefulWidget {
   final bool sent;
+  final bool sending; // 👈
   final VoidCallback onTap;
-  const _SendButton({required this.sent, required this.onTap});
+  const _SendButton(
+      {required this.sent, required this.sending, required this.onTap});
 
   @override
   State<_SendButton> createState() => _SendButtonState();
@@ -391,15 +422,28 @@ class _SendButtonState extends State<_SendButton> {
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            // En el build del botón, reemplaza el Row children:
             children: [
-              Icon(
-                widget.sent ? Icons.check_rounded : Icons.send_rounded,
-                size: 15,
-                color: white,
-              ),
+              if (widget.sending)
+                const SizedBox(
+                  width: 15,
+                  height: 15,
+                  child:
+                      CircularProgressIndicator(strokeWidth: 2, color: white),
+                )
+              else
+                Icon(
+                  widget.sent ? Icons.check_rounded : Icons.send_rounded,
+                  size: 15,
+                  color: white,
+                ),
               const SizedBox(width: 8),
               Text(
-                widget.sent ? 'Enviado!' : 'Send',
+                widget.sending
+                    ? 'Enviando...'
+                    : widget.sent
+                        ? '¡Enviado!'
+                        : 'Send',
                 style: const TextStyle(
                   color: white,
                   fontSize: 13,

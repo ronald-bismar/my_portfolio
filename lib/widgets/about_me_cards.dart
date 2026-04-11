@@ -12,7 +12,7 @@ class _CardData {
   final Color blobColor;
   final String title;
   final String description;
-  final String buttonLabel;
+  final String descriptionViewMore;
 
   const _CardData({
     required this.icon,
@@ -20,7 +20,7 @@ class _CardData {
     required this.blobColor,
     required this.title,
     required this.description,
-    required this.buttonLabel,
+    required this.descriptionViewMore,
   });
 }
 
@@ -32,7 +32,8 @@ const _cards = [
     title: 'Liderazgo',
     description:
         'Soy una persona que le gusta, sacar adelante al equipo, colaborar con propuestas y buscar soluciones.',
-    buttonLabel: 'Más info',
+    descriptionViewMore:
+        'Siempre me gusta colaborar a mi equipo para que logremos nuestras metas juntos, en los lugares en los que estuve siempre celebrabamos cada hito y nos ayudabamos en cada obstaculo',
   ),
   _CardData(
     icon: Icons.record_voice_over_rounded,
@@ -41,7 +42,8 @@ const _cards = [
     title: 'Comunicación',
     description:
         'Me gusta decir y explicar las cosas con tal de que la otra persona se sienta entendida.',
-    buttonLabel: 'Más info',
+    descriptionViewMore:
+        'En los equipos en los que trabaje, muchas veces habian diferencias de pensamiento para realizar nuestros proyectos, pero entendi que escuchar primero a la otra persona es una practica que tomé y que vi que nos ayuda a contruir mejores proyectos',
   ),
   _CardData(
     icon: Icons.auto_fix_high_rounded,
@@ -50,7 +52,8 @@ const _cards = [
     title: 'Aprendizaje continuo',
     description:
         'Aprendo de forma autodidacta buscando las mejores opciones y herramientas para dar solución a un problema.',
-    buttonLabel: 'Más info',
+    descriptionViewMore:
+        'Me gusta aprender cosas nuevas, mejorar las cosas, y tambien buscar nuevas herramientas que nos ayuden a seguir mejorando nuestros productos digitales',
   ),
 ];
 
@@ -183,7 +186,7 @@ class _GlassCard extends StatefulWidget {
 
 class _GlassCardState extends State<_GlassCard> {
   bool _hovered = false;
-
+  bool _viewMore = false;
   @override
   Widget build(BuildContext context) {
     final d = widget.data;
@@ -285,10 +288,38 @@ class _GlassCardState extends State<_GlassCard> {
 
                     const SizedBox(height: 24),
 
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeInOut,
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: _viewMore
+                            ? const BoxConstraints()
+                            : const BoxConstraints(maxHeight: 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              d.descriptionViewMore,
+                              style: TextStyle(
+                                color: textColor.withOpacity(0.65),
+                                fontSize: 14,
+                                height: 1.6,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+                        ),
+                      ),
+                    ),
+
                     // Botón "Read More" estilo del diseño
                     _CardButton(
-                      label: d.buttonLabel,
+                      label: _viewMore ? 'Ver menos' : 'Más info',
                       color: d.iconBg,
+                      onPressed: () {
+                        setState(() => _viewMore = !_viewMore);
+                      },
                     ),
                   ],
                 ),
@@ -305,7 +336,10 @@ class _GlassCardState extends State<_GlassCard> {
 class _CardButton extends StatefulWidget {
   final String label;
   final Color color;
-  const _CardButton({required this.label, required this.color});
+  final VoidCallback onPressed;
+
+  const _CardButton(
+      {required this.label, required this.color, required this.onPressed});
 
   @override
   State<_CardButton> createState() => _CardButtonState();
@@ -320,21 +354,24 @@ class _CardButtonState extends State<_CardButton> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       cursor: SystemMouseCursors.click,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        decoration: BoxDecoration(
-          color: _hovered ? widget.color : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: widget.color, width: 1.2),
-        ),
-        child: Text(
-          widget.label,
-          style: TextStyle(
-            color: _hovered ? primary : widget.color,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.3,
+      child: InkWell(
+        onTap: widget.onPressed,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          decoration: BoxDecoration(
+            color: _hovered ? widget.color : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: widget.color, width: 1.2),
+          ),
+          child: Text(
+            widget.label,
+            style: TextStyle(
+              color: _hovered ? primary : widget.color,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.3,
+            ),
           ),
         ),
       ),

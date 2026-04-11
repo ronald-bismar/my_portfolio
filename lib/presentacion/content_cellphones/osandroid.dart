@@ -11,10 +11,8 @@ class ScreenMainAndroid extends StatefulWidget {
 class _ScreenMainAndroidState extends State<ScreenMainAndroid> {
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: [toolBar(), mainScreen(), bottomNavigator()],
-      ),
+    return Column(
+      children: [toolBar(), mainScreen(), bottomNavigator()],
     );
   }
 

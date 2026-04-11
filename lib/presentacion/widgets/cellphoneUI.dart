@@ -1,10 +1,11 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/presentacion/content_cellphones/osandroid.dart';
 import 'package:my_portfolio/constants.dart';
+import 'package:my_portfolio/presentacion/content_cellphones/osandroid.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:video_player/video_player.dart';
 
 class CellPhoneUI extends StatefulWidget {
   const CellPhoneUI({super.key});
@@ -21,9 +22,30 @@ class CellphoneUIState extends State<CellPhoneUI> {
   late Color _colorPhone;
   bool _isIphone = false;
 
+  bool _showingImageProfile = false;
+  bool _showingVideoProfile = false;
+  bool _isIntroPlaying = true;
+  late VideoPlayerController _videoController;
+
   @override
   void initState() {
     super.initState();
+    _videoController = VideoPlayerController.asset(
+      'assets/video/video_profile.mp4',
+    )..initialize().then((_) {
+        setState(() {});
+        _videoController.setVolume(0.0);
+        _videoController.setLooping(true);
+        _videoController.play();
+      });
+
+    showImageAndVideoProfile();
+  }
+
+  @override
+  void dispose() {
+    _videoController.dispose();
+    super.dispose();
   }
 
   @override
@@ -50,7 +72,11 @@ class CellphoneUIState extends State<CellPhoneUI> {
       ),
     ];
     return GestureDetector(
-      onTap: () => setState(() => _isIphone = !_isIphone),
+      onTap: () {
+        if (_isIntroPlaying) return;
+
+        setState(() => _isIphone = !_isIphone);
+      },
       child: Center(
         child: AnimatedContainer(
             padding: EdgeInsets.all(_isIphone ? 4 : 5),
@@ -190,22 +216,72 @@ class CellphoneUIState extends State<CellPhoneUI> {
           child: Stack(
             fit: StackFit.passthrough,
             children: [
-              AnimatedCrossFade(
-                  firstChild: SizedBox.expand(
-                    child: Image.asset(
+              // 🔥 MODO INTRO
+              if (_isIntroPlaying) ...[
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 500),
+                  child: _showingVideoProfile
+                      ? (_videoController.value.isInitialized
+                          ? SizedBox.expand(
+                              key: const ValueKey("video"),
+                              child: FittedBox(
+                                fit: BoxFit.cover,
+                                child: SizedBox(
+                                  width: _videoController.value.size.width,
+                                  height: _videoController.value.size.height,
+                                  child: VideoPlayer(_videoController),
+                                ),
+                              ),
+                            )
+                          : const SizedBox())
+                      : _showingImageProfile
+                          ? SizedBox.expand(
+                              key: const ValueKey("image"),
+                              child: Image.asset(
+                                "assets/images/image_profile.jpeg",
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                ),
+              ] else
+                Positioned.fill(
+                  child: AnimatedCrossFade(
+                    firstChild: Image.asset(
                       "assets/images/iphone.jpg",
                       fit: BoxFit.cover,
                     ),
+                    secondChild: Image.asset(
+                      "assets/images/wallpaper.jpg",
+                      fit: BoxFit.cover,
+                    ),
+                    crossFadeState: _isIphone
+                        ? CrossFadeState.showFirst
+                        : CrossFadeState.showSecond,
+                    duration: _durationAnimation,
+                    layoutBuilder: (Widget topChild, Key topChildKey,
+                        Widget bottomChild, Key bottomChildKey) {
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Positioned.fill(
+                            key: bottomChildKey,
+                            child: bottomChild,
+                          ),
+                          Positioned.fill(
+                            key: topChildKey,
+                            child: topChild,
+                          ),
+                        ],
+                      );
+                    },
                   ),
-                  secondChild: SizedBox.expand(
-                      child: Image.asset("assets/images/wallpaper.jpg",
-                          fit: BoxFit.cover)),
-                  crossFadeState: _isIphone
-                      ? CrossFadeState.showFirst
-                      : CrossFadeState.showSecond,
-                  duration: _durationAnimation),
+                ),
+
               Align(alignment: Alignment.topCenter, child: camera()),
-              const ScreenMainAndroid()
+              const Positioned.fill(
+                child: ScreenMainAndroid(),
+              ),
             ],
           )),
     );
@@ -228,5 +304,29 @@ class CellphoneUIState extends State<CellPhoneUI> {
           decoration:
               BoxDecoration(color: Colors.black, borderRadius: borderRadius)),
     );
+  }
+
+  void showImageAndVideoProfile() async {
+    setState(() {
+      _isIntroPlaying = true;
+      _showingVideoProfile = true;
+      _showingImageProfile = false;
+    });
+
+    await Future.delayed(const Duration(seconds: 10));
+    if (!mounted) return;
+
+    setState(() {
+      _showingVideoProfile = false;
+      _showingImageProfile = true;
+    });
+
+    await Future.delayed(const Duration(seconds: 4));
+    if (!mounted) return;
+
+    setState(() {
+      _showingImageProfile = false;
+      _isIntroPlaying = false;
+    });
   }
 }

@@ -18,20 +18,63 @@ sectionAboutMe(BuildContext context) {
   );
 }
 
-titleAboutMe(BuildContext context) {
+Widget titleAboutMe(BuildContext context) {
+  final textColor = Theme.of(context).colorScheme.onSurface;
+
   return Column(
-    mainAxisAlignment: MainAxisAlignment.center,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
-      titleText("About Me", textColor: Theme.of(context).colorScheme.onSurface),
-      const SizedBox(height: 16),
+      const SizedBox(height: 40),
+      titleText("About Me", textColor: textColor),
+      const SizedBox(height: 40),
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 30.0),
-        child: titleNormal(
-            'Soy un desarrollador móvil apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
-            textColor: Theme.of(context).colorScheme.onSurface),
+        padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 30),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isMobile = constraints.maxWidth < 700;
+
+            return isMobile
+                ? Column(
+                    children: [
+                      _profileImage(),
+                      const SizedBox(height: 20),
+                      titleNormal(
+                        'Soy un desarrollador móvil apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
+                        textColor: textColor,
+                      ),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: titleNormal(
+                          'Soy un desarrollador móvil apasionado por la tecnología y la innovación. Me encanta crear aplicaciones móviles que sean intuitivas, funcionales y estéticamente atractivas. Mi objetivo es contribuir al desarrollo de aplicaciones móviles que hagan la vida de las personas más fácil y divertida.  ¡Estoy emocionado de seguir creciendo como desarrollador y enfrentar nuevos desafíos en el mundo del desarrollo móvil!',
+                          textColor: textColor,
+                        ),
+                      ),
+                      const SizedBox(width: 60),
+                      _profileImage(),
+                      const SizedBox(width: 60),
+                    ],
+                  );
+          },
+        ),
       ),
     ],
+  );
+}
+
+Widget _profileImage() {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(100),
+    child: Image.asset(
+      'assets/images/image_profile_cv.png',
+      width: 200,
+      height: 200,
+      fit: BoxFit.cover,
+    ),
   );
 }
 

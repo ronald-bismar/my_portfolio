@@ -95,7 +95,6 @@ class _DesktopScaffoldState extends State<DesktopScaffold> {
                       ])),
               Presentation(
                   key: _aboutMeKey,
-                  heightScreen: heightScreenAboutMe,
                   context: context,
                   itemRowOrColumn: sectionAboutMe(context)),
               Presentation(

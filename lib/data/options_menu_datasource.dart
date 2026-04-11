@@ -13,6 +13,4 @@ final optionsMenu = [
     description:
         'LinkedIn is a professional networking platform that allows users to connect with colleagues, search for jobs, and share industry insights. It is widely used for career development and business networking.',
   ),
-  OptionMenu(),
-  OptionMenu(),
 ];

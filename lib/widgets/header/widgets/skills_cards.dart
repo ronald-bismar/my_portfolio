@@ -21,9 +21,9 @@ const _skills = [
   _SkillCard(
     icon: Icons.phone_android_rounded,
     iconBg: secondary,
-    title: 'Flutter & Dart',
+    title: 'Patrones de Diseño',
     description:
-        'Desarrollo de aplicaciones móviles multiplataforma con Flutter, creando UIs fluidas y de alto rendimiento.',
+        'Desarrollo aplicaciones móviles con arquitecturas modernas y buenas prácticas para código limpio, mantenible y escalable.',
   ),
   _SkillCard(
     icon: Icons.layers_rounded,
@@ -37,28 +37,92 @@ const _skills = [
     iconBg: yellow,
     title: 'UI / UX Design',
     description:
-        'Diseño de interfaces centradas en el usuario, accesibles y estéticamente atractivas para web y mobile.',
+        'Diseño de interfaces centradas en el usuario, accesibles y estéticamente atractivas para web y mobile, tu aplicacion se verá bonita.',
   ),
 ];
 
-class _StatData {
-  final String number;
-  final Color numberColor;
+class _TechLogo {
+  final String asset;
   final String label;
-
-  const _StatData({
-    required this.number,
-    required this.numberColor,
-    required this.label,
-  });
+  const _TechLogo({required this.asset, required this.label});
 }
 
-const _stats = [
-  _StatData(
-      number: '2+', numberColor: bluelight, label: 'Años de\nExperiencia'),
-  _StatData(
-      number: '10+', numberColor: secondary, label: 'Proyectos\nCompletados'),
+const _techLogos = [
+  _TechLogo(asset: 'assets/icons/android.png', label: 'Android'),
+  _TechLogo(asset: 'assets/icons/flutter.png', label: 'Flutter'),
+  _TechLogo(asset: 'assets/icons/sql.png', label: 'SQL'),
+  _TechLogo(asset: 'assets/icons/sqlite.png', label: 'SQLite'),
+  _TechLogo(asset: 'assets/icons/firebase.png', label: 'Firebase'),
+  _TechLogo(asset: 'assets/icons/nest.png', label: 'NestJS'),
 ];
+
+class _TechLogosRow extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: _techLogos.map((tech) => _TechLogoItem(tech: tech)).toList(),
+    );
+  }
+}
+
+class _TechLogoItem extends StatefulWidget {
+  final _TechLogo tech;
+  const _TechLogoItem({required this.tech});
+
+  @override
+  State<_TechLogoItem> createState() => _TechLogoItemState();
+}
+
+class _TechLogoItemState extends State<_TechLogoItem> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: _hovered
+              ? bluelight.withOpacity(0.12)
+              : bluelight.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: _hovered
+                ? bluelight.withOpacity(0.3)
+                : bluelight.withOpacity(0.1),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              widget.tech.asset,
+              width: 24,
+              height: 24,
+              errorBuilder: (_, __, ___) =>
+                  const Icon(Icons.code, size: 24, color: bluelight),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              widget.tech.label,
+              style: TextStyle(
+                color:
+                    Theme.of(context).colorScheme.onSurface.withOpacity(0.75),
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 // ─────────────────────────────────────────────
 //  Widget principal
@@ -147,48 +211,7 @@ class _LeftPanel extends StatelessWidget {
         ),
         const SizedBox(height: 40),
 
-        // Stats
-        Row(
-          children: _stats
-              .map((s) => Padding(
-                    padding: const EdgeInsets.only(right: 36),
-                    child: _StatCounter(data: s),
-                  ))
-              .toList(),
-        ),
-      ],
-    );
-  }
-}
-
-// ─── Contador de estadística ───
-class _StatCounter extends StatelessWidget {
-  final _StatData data;
-  const _StatCounter({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          data.number,
-          style: TextStyle(
-            color: data.numberColor,
-            fontSize: 40,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -1,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          data.label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
-            fontSize: 12,
-            height: 1.4,
-          ),
-        ),
+        _TechLogosRow(),
       ],
     );
   }
