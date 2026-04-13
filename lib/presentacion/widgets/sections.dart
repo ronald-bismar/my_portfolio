@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/presentacion/widgets/contact_me_section.dart';
+import 'package:my_portfolio/presentacion/widgets/footer.dart';
+import 'package:my_portfolio/presentacion/widgets/my_projects_section.dart';
+import 'package:my_portfolio/presentacion/widgets/skills_cards.dart';
 import 'package:my_portfolio/presentacion/widgets/text_normal.dart';
 import 'package:my_portfolio/presentacion/widgets/title_large_text.dart';
-import 'package:my_portfolio/widgets/about_me_cards.dart';
-import 'package:my_portfolio/widgets/header/widgets/contact_me_section.dart';
-import 'package:my_portfolio/widgets/header/widgets/footer.dart';
-import 'package:my_portfolio/widgets/header/widgets/my_projects_section.dart';
-import 'package:my_portfolio/widgets/header/widgets/skills_cards.dart';
-
+import 'package:my_portfolio/presentacion/widgets/about_me_cards.dart';
 sectionAboutMe(BuildContext context) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 40.0),

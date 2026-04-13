@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/presentacion/presentation.dart';
 import 'package:my_portfolio/presentacion/widgets/cellphone_profile.dart';
+import 'package:my_portfolio/presentacion/widgets/dark_mode_button.dart';
+import 'package:my_portfolio/presentacion/widgets/item_logo.dart';
+import 'package:my_portfolio/presentacion/widgets/navbar.dart';
 import 'package:my_portfolio/presentacion/widgets/sections.dart';
 import 'package:my_portfolio/presentacion/widgets/text_name.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
-import 'package:my_portfolio/widgets/header/header.dart';
-import 'package:my_portfolio/widgets/header/widgets/dark_mode_button.dart';
-import 'package:my_portfolio/widgets/header/widgets/item_logo.dart';
-import 'package:my_portfolio/widgets/header/widgets/navbar.dart';
+import 'package:my_portfolio/presentacion/widgets/header.dart';
 import 'package:provider/provider.dart';
 
 class DesktopScaffold extends StatefulWidget {

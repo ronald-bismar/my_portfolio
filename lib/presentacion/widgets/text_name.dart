@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/presentacion/widgets/button_rounded.dart';
 import 'package:my_portfolio/themes/app_colors.dart';
-import 'package:my_portfolio/widgets/header/widgets/button_rounded.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TextName extends StatelessWidget {

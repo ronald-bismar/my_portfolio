@@ -34,7 +34,7 @@
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "1731263911";
+    const serviceWorkerVersion = "3653105377";
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -55,5 +55,30 @@
       });
     });
   </script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDDTpDE0LNxHwi6WV6ih1aYTnHBXUm-ykU",
+    authDomain: "ronald-bismar-portfolio.firebaseapp.com",
+    projectId: "ronald-bismar-portfolio",
+    storageBucket: "ronald-bismar-portfolio.firebasestorage.app",
+    messagingSenderId: "374411824997",
+    appId: "1:374411824997:web:7a5ee94512025d50f0db8c",
+    measurementId: "G-H38WD051YL"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
 </body>
 </html>

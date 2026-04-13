@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:my_portfolio/constants.dart';
 import 'package:my_portfolio/presentacion/presentation.dart';
 import 'package:my_portfolio/presentacion/widgets/cellphone_profile.dart';
+import 'package:my_portfolio/presentacion/widgets/dark_mode_button.dart';
+import 'package:my_portfolio/presentacion/widgets/drawer.dart';
+import 'package:my_portfolio/presentacion/widgets/item_logo.dart';
 import 'package:my_portfolio/presentacion/widgets/sections.dart';
 import 'package:my_portfolio/presentacion/widgets/text_name.dart';
 import 'package:my_portfolio/themes/theme_provider.dart';
-import 'package:my_portfolio/widgets/header/header.dart';
-import 'package:my_portfolio/widgets/header/widgets/dark_mode_button.dart';
-import 'package:my_portfolio/widgets/header/widgets/item_logo.dart';
+import 'package:my_portfolio/presentacion/widgets/header.dart';
 import 'package:provider/provider.dart';
 
 class TabletScaffold extends StatefulWidget {
@@ -18,6 +19,42 @@ class TabletScaffold extends StatefulWidget {
 }
 
 class _TabletScaffoldState extends State<TabletScaffold> {
+  final GlobalKey _homeKey = GlobalKey();
+  final GlobalKey _aboutMeKey = GlobalKey();
+  final GlobalKey _skillsKey = GlobalKey();
+  final GlobalKey _projectsKey = GlobalKey();
+  final GlobalKey _contactKey = GlobalKey();
+
+  void _scrollToSection(String route) {
+    GlobalKey? targetKey;
+
+    switch (route) {
+      case "Home":
+        targetKey = _homeKey;
+        break;
+      case "About me":
+        targetKey = _aboutMeKey;
+        break;
+      case "Skills":
+        targetKey = _skillsKey;
+        break;
+      case "Projects":
+        targetKey = _projectsKey;
+        break;
+      case "Contact Me":
+        targetKey = _contactKey;
+        break;
+    }
+
+    if (targetKey?.currentContext != null) {
+      Scrollable.ensureVisible(
+        targetKey!.currentContext!,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     List<Widget> itemsHeader = [
@@ -36,7 +73,7 @@ class _TabletScaffoldState extends State<TabletScaffold> {
       appBar: Header(
         itemsHeader: itemsHeader,
       ),
-      drawer: myDrawer,
+      drawer: myDrawer(context, (section) => _scrollToSection(section)),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -45,6 +82,7 @@ class _TabletScaffoldState extends State<TabletScaffold> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Presentation(
+                  key: _homeKey,
                   heightScreen: heightScreen * 2,
                   context: context,
                   itemRowOrColumn: Column(
@@ -55,13 +93,21 @@ class _TabletScaffoldState extends State<TabletScaffold> {
                         const CellphoneProfile()
                       ])),
               Presentation(
-                  context: context, itemRowOrColumn: sectionAboutMe(context)),
+                  key: _aboutMeKey,
+                  context: context,
+                  itemRowOrColumn: sectionAboutMe(context)),
               Presentation(
-                  context: context, itemRowOrColumn: sectionMySkills()),
+                  key: _skillsKey,
+                  context: context,
+                  itemRowOrColumn: sectionMySkills()),
               Presentation(
-                  context: context, itemRowOrColumn: myProjectsSection()),
+                  key: _projectsKey,
+                  context: context,
+                  itemRowOrColumn: myProjectsSection()),
               Presentation(
-                  context: context, itemRowOrColumn: contactMeSection()),
+                  key: _contactKey,
+                  context: context,
+                  itemRowOrColumn: contactMeSection()),
               Presentation(context: context, itemRowOrColumn: footerSection())
             ],
           ),
