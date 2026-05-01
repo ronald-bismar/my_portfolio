@@ -1,0 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:my_portfolio/presentacion/widgets/cellphoneUI.dart';
+
+class CellphoneProfile extends StatelessWidget {
+  const CellphoneProfile({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(child: CellPhoneUI());
+  }
+}
